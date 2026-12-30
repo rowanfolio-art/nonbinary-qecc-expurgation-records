@@ -1,0 +1,28 @@
+=== PRIOR ART & OVERLAP AUDIT (2026-12-30) ===
+Our certified pure codes (22): [[25,14,5]]_4, [[25,8,7]]_4, [[54,41,5]]_4, [[55,38,6]]_4, [[56,35,7]]_4, [[56,39,6]]_4, [[57,36,7]]_4, [[57,40,6]]_4, [[58,37,7]]_4, [[30,13,7]]_5, [[70,49,7]]_5, [[72,51,7]]_5, [[73,52,7]]_5, [[74,53,7]]_5, [[75,54,7]]_5, [[76,55,7]]_5, [[80,59,7]]_5, [[81,60,7]]_5, [[82,61,7]]_5, [[83,62,7]]_5, [[84,63,7]]_5, [[22,7,7]]_7
+
+[CHECKED] arXiv:2412.13613v3 (Bag, Dinh, Panario - QT nonbinary QECC) | https://arxiv.org/html/2412.13613v3 (bytes=1241441)
+  POTENTIAL MATCHES (manual inspection needed):
+    * [[72,51,7]]_5 matched '72,51' -> ..."> <m...
+
+[CHECKED] arXiv:2612.33468v1 (Dec 2026 bivariate/trace QECC) | https://arxiv.org/html/2612.33468v1 (bytes=962465)
+  POTENTIAL MATCHES (manual inspection needed):
+    * [[55,38,6]]_4 matched '55,38' -> ...d="S4.T5.m34" class="ltx_math_unparsed" alttext="\llbracket 55,38,6\rrbracket_{4}" display="inline" intent=":literal"> <mrow...
+    * [[56,39,6]]_4 matched '56,39' -> ...d="S4.T5.m40" class="ltx_math_unparsed" alttext="\llbracket 56,39,6\rrbracket_{4}" display="inline" intent=":literal"> <mrow...
+    * [[57,40,6]]_4 matched '57,40' -> ...d="S4.T5.m46" class="ltx_math_unparsed" alttext="\llbracket 57,40,6\rrbracket_{4}" display="inline" intent=":literal"> <mrow...
+
+[CHECKED] arXiv:2612.33468 abs | https://arxiv.org/abs/2612.33468 (bytes=40997)
+  Abstract: Abstract: Let $q \ge 3$ be a prime power and let $m \ge 1$ be an integer. In this paper, we construct matrices over $\mathbb{F}_{q^2}$ with $7m+1$ rows from bivariate polynomials over $\mathbb{F}_{q^{2m}}$ and the trace map to $\mathbb{F}_{q^2}$, such that their row spaces are Hermitian self-orthogonal linear codes and every five columns are linearly independent. Via the Hermitian construction, these matrices yield pure $[[n, n-16, 6]]_q$ quantum stabilizer codes for an explicit set of lengths $
+  OVERLAPS: NONE (0 matches)
+
+[CHECKED] arXiv:2507.17319 (QC self-orthogonal QECC) | https://arxiv.org/html/2507.17319v1 (bytes=907352)
+  POTENTIAL MATCHES (manual inspection needed):
+    * [[22,7,7]]_7 matched '22, 7' -> ...}_{q} . Quantum Inf Process. 22, 72 (2023). <span...
+
+[CHECKED] arXiv:2405.15057 abs (Ezerman-Grassl-Ling-Ozbudak-Ozkaya) | https://arxiv.org/abs/2405.15057 (bytes=41876)
+  Abstract: Abstract: Quasi-twisted codes are used here as the classical ingredients in the so-called Construction X for quantum error-control codes. The construction utilizes nearly self-orthogonal codes to design quantum stabilizer codes. We expand the choices of the inner product to also cover the symplectic and trace-symplectic inner products, in addition to the original Hermitian one. A refined lower bound on the minimum distance of the resulting quantum codes is established and illustrated. We report 
+  OVERLAPS: NONE (0 matches)
+
+[CHECKED] arXiv:2607.02170 abs (Generalized Extended QECC) | https://arxiv.org/abs/2607.02170 (bytes=41938)
+  Abstract: Abstract: We prove that any generalized extended code is monomially equivalent to the Hermitian dual of a code which is closely related to a second kind of extended code of $\C^{\perp_{\rm H}}$. Every $[n+1,k+1]_{q^2}$ linear code $\D$ with $d(\D^{\perp_{\rm H}})&gt;1$ is monomially equivalent to the generalized extended code $\C({\bf u},a)$ of an $[n,k]_{q^2}$ linear code $\C$ for a fixed $a\in\F_{q^2}^{*}$ and some ${\bf u}\in\F_{q^2}^{n}$. We then characterize the Hermitian hull and Hermitian
+  OVERLAPS: NONE (0 matches)
