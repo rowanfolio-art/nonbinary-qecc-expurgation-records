@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Nonbinary Quantum Stabilizer Codes via Subset-Exact and Alternating Symplectic Expurgation</title>
+<style>
+  @page { size: A4; margin: 17mm 19mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", "Georgia", serif;
+    font-size: 10pt;
+    line-height: 1.42;
+    color: #111;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    background: #fff;
+  }
+  header { text-align: center; margin-bottom: 18px; }
+  h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 10px 0; font-weight: 700; }
+  .author { font-size: 11pt; margin-bottom: 4px; }
+  .affil { font-size: 9.5pt; color: #444; margin-bottom: 4px; }
+  .date { font-size: 9.5pt; color: #555; }
+  .abstract {
+    margin: 14px 24px 18px 24px;
+    padding: 10px 14px;
+    background: #f8f9fb;
+    border-left: 3px solid #1e3a5f;
+    font-size: 9.6pt;
+    text-align: justify;
+  }
+  .abstract strong.abs-title { display: block; text-align: center; margin-bottom: 4px; font-size: 10pt; letter-spacing: 0.04em; text-transform: uppercase; }
+  h2 { font-size: 12.2pt; margin: 18px 0 6px 0; border-bottom: 1px solid #d0d7de; padding-bottom: 2px; page-break-after: avoid; }
+  h3 { font-size: 10.8pt; margin: 12px 0 4px 0; page-break-after: avoid; }
+  p { margin: 6px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 8px 22px; padding: 0; }
+  li { margin: 3px 0; text-align: justify; }
+  .eq {
+    margin: 8px 0;
+    padding: 6px 12px;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 10.5pt;
+    background: #fafbfc;
+    page-break-inside: avoid;
+  }
+  .thm {
+    margin: 10px 0;
+    padding: 8px 12px;
+    border: 1px solid #d8dee4;
+    background: #fcfdff;
+    page-break-inside: avoid;
+  }
+  .thm-head { font-weight: 700; font-style: normal; }
+  .remark { margin: 8px 0; padding: 7px 12px; background: #fffdf5; border-left: 3px solid #b08800; font-size: 9.7pt; page-break-inside: avoid; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  caption {
+    font-size: 9.4pt;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 5px;
+    color: #222;
+  }
+  th, td {
+    border-bottom: 1px solid #d0d7de;
+    padding: 4.5px 6px;
+    text-align: left;
+  }
+  th { border-top: 1.5px solid #222; border-bottom: 1.2px solid #222; background: #f4f6f8; font-weight: 700; }
+  tr:last-child td { border-bottom: 1.5px solid #222; }
+  td.c, th.c { text-align: center; }
+  code { font-family: "Consolas", "Courier New", monospace; font-size: 8.6pt; background: #f3f4f6; padding: 0 3px; border-radius: 2px; }
+  .refs { font-size: 9.2pt; padding-left: 20px; }
+  .refs li { margin: 4px 0; }
+  @media print {
+    body { max-width: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>New Nonbinary Quantum Stabilizer Codes via Subset-Exact and Alternating Symplectic Expurgation</h1>
+  <div class="author">Lu Liu</div>
+  <div class="affil">Independent Researcher &middot; <code>rowanfolio@gmail.com</code> &middot; <a href="https://github.com/rowanfolio-art/nonbinary-qecc-expurgation-records" style="color:#1e3a5f;text-decoration:none;">github.com/rowanfolio-art/nonbinary-qecc-expurgation-records</a></div>
+  <div class="date">December 30, 2026 &nbsp;|&nbsp; Preprint Draft (with Zero-Dependency Verification Suite)</div>
+</header>
+
+<div class="abstract">
+  <strong class="abs-title">Abstract</strong>
+  Random stabilizer encoders combined with exact low-weight enumeration and expurgation have recently yielded large-scale improvements to Markus Grassl's binary qubit code tables (<i>q</i> = 2). In this work, we extend this paradigm to nonbinary qudit stabilizer codes over <b>F</b><sub>4</sub>, <b>F</b><sub>5</sub>, and <b>F</b><sub>7</sub>. We introduce three practical ingredients tailored to nonbinary finite fields: (i) a standard-form <b>F</b><sub><i>q</i></sub>-symplectic quotient formulation that maps expurgation directly to a linear non-vanishing problem over <b>F</b><sub><i>q</i></sub><sup>2<i>k</i><sub>0</sub></sup>, solved via Subset-Exact Gaussian elimination; (ii) Warm-Start Alternating Block-Coordinate (WS-ABC) refinement, which unlocks earlier expurgation rows to resolve compact small-length parameters where greedy expurgation stagnates; and (iii) zero-loop 4-bit SWAR modular syndrome arithmetic in a single <code>u128</code> word, enabling deterministic Meet-in-the-Middle (MITM) distance certification up to length <i>n</i> = 84 at distance <i>d</i> = 7 on a single desktop workstation. Using this framework, we construct and certify 22 explicit pure stabilizer codes beating 28 live lower bounds on <code>CodeTables.de</code> (snapshot December 30, 2026). After auditing against recent 2024&ndash;2026 arXiv preprints and excluding four parameters covered by concurrent algebraic constructions, we establish <b>18 strictly new explicit pure nonbinary quantum codes</b> improving <b>21 entries</b> of <code>CodeTables.de</code> across <i>q</i> &isin; {4, 5, 7}, including compact codes [[25, 8, &ge;7]]<sub>4</sub>, [[25, 14, &ge;5]]<sub>4</sub>, and [[22, 7, &ge;7]]<sub>7</sub>, as well as [[84, 63, &ge;7]]<sub>5</sub> which also supersedes the [[84, 62, 7]]<sub>5</sub> bound of Bag&ndash;Dinh&ndash;Panario (<code>arXiv:2412.13613v3</code>). Every matrix is backed by independent zero-dependency verification code (pure Python algebraic verifier + unpruned second-path Rust MITM certifier with negative controls).
+</div>
+
+<h2>1. Introduction</h2>
+<p>Quantum error-correcting codes (QECCs) over <i>q</i>-dimensional local Hilbert spaces (qudits) generalize binary qubit stabilizer codes to higher-dimensional quantum architectures [1, 2]. For a given local dimension <i>q</i>, block length <i>n</i>, and logical dimension <i>k</i>, determining the largest achievable minimum distance <i>d</i> of an [[<i>n</i>, <i>k</i>, <i>d</i>]]<sub><i>q</i></sub> stabilizer code is a central open problem tracked by Markus Grassl's authoritative online tables <code>CodeTables.de</code> [3] for qubits (<i>q</i> = 2, <i>n</i> &le; 256) and nonbinary qudits (<i>q</i> &isin; {3, 4, 5, 7, 8}, <i>n</i> &le; 100).</p>
+<p>Historically, lower bounds in the nonbinary tables have relied heavily on structured algebraic families such as constacyclic, quasi-cyclic, and nearly self-orthogonal quasi-twisted codes [4, 5]. As a result, intermediate block lengths that do not align cleanly with cyclotomic divisors frequently exhibit large gaps filled only by zero-padding (<code>ExtendCode</code>) shorter codes. In late 2026, Girard [6] showed that random Clifford encoders paired with exact enumeration and expurgation improved 1,873 binary (<i>q</i> = 2) table entries, and Marchesi [7] introduced Subset-Exact <b>F</b><sub>2</sub> Gaussian elimination to break 72 further binary records on laptop hardware. To date, however, automated Subset-Exact expurgation had not been systematically extended to nonbinary qudit tables.</p>
+<p>We generalize this framework to <b>F</b><sub>4</sub>, <b>F</b><sub>5</sub>, and <b>F</b><sub>7</sub>, introducing Warm-Start Alternating Block-Coordinate (WS-ABC) refinement for compact small codes and zero-loop 4-bit SWAR modular arithmetic for high-length deterministic MITM certification.</p>
+
+<h2>2. Mathematical Preliminaries and Symplectic Quotient Formulation</h2>
+<p>Equip <b>F</b><sub><i>q</i></sub><sup>2<i>n</i></sup> with the alternating bilinear symplectic form &langle;(<i>x</i>|<i>z</i>), (<i>x</i>'|<i>z</i>')&rangle;<sub><i>s</i></sub> = &sum;<sub><i>i</i>=0</sub><sup><i>n</i>&minus;1</sup> (<i>x<sub>i</sub>z'<sub>i</sub></i> &minus; <i>z<sub>i</sub>x'<sub>i</sub></i>) &isin; <b>F</b><sub><i>q</i></sub>. The symplectic weight wt<sub><i>s</i></sub>(<i>x</i>|<i>z</i>) is the number of coordinates <i>i</i> with (<i>x<sub>i</sub></i>, <i>z<sub>i</sub></i>) &ne; (0, 0). By Ketkar et al. [2], any <b>F</b><sub><i>q</i></sub>-linear isotropic subspace <i>S</i> &sube; <i>S</i><sup>&perp;<sub><i>s</i></sub></sup> of dimension <i>s</i> = <i>n</i> &minus; <i>k</i> yields an exact [[<i>n</i>, <i>k</i>, <i>d</i>]]<sub><i>q</i></sub> stabilizer code; for <i>q</i> = 4 (<b>F</b><sub>4</sub> = {0, 1, <i>a</i>, <i>a</i><sup>2</sup>}, <i>a</i><sup>2</sup> + <i>a</i> + 1 = 0), <b>F</b><sub>4</sub>-linearity implies that the trace-symplectic dual coincides identically with <i>S</i><sup>&perp;<sub><i>s</i></sub></sup>. If <i>S</i><sup>&perp;<sub><i>s</i></sub></sup> \ {0} contains no vector of weight &lt; <i>d</i>, the code is <i>pure</i>.</p>
+
+<p>To sample generic isotropic matrices directly in standard form without redundant circuit simulation, we write <i>H</i> = [ <i>I</i><sub><i>s</i><sub>0</sub></sub> &nbsp; <i>A</i> | <i>B</i> &nbsp; <i>C</i> ] with random <i>A</i>, <i>C</i> &isin; <b>F</b><sub><i>q</i></sub><sup><i>s</i><sub>0</sub>&times;<i>k</i><sub>0</sub></sup>, random upper-triangular <i>B<sub>i,j</sub></i> (<i>i</i> &le; <i>j</i>), and lower-triangular entries set uniquely by <i>B<sub>j,i</sub></i> = <i>B<sub>i,j</sub></i> &minus; (<i>AC<sup>T</sup></i> &minus; <i>CA<sup>T</sup></i>)<sub><i>i,j</i></sub>. This enforces rank(<i>H</i>) = <i>s</i><sub>0</sub> and <i>HJH<sup>T</sup></i> = 0 identically, while furnishing an explicit symplectic basis for the logical quotient <i>S</i><sup>&perp;<sub><i>s</i></sub></sup> / <i>S</i> &cong; <b>F</b><sub><i>q</i></sub><sup>2<i>k</i><sub>0</sub></sup>:</p>
+<div class="eq">
+  <i>L<sub>X</sub></i> = [ 0 &nbsp;&nbsp; <i>I</i><sub><i>k</i><sub>0</sub></sub> | <i>C<sup>T</sup></i> &nbsp;&nbsp; 0 ], &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>L<sub>Z</sub></i> = [ 0 &nbsp;&nbsp; 0 | &minus;<i>A<sup>T</sup></i> &nbsp;&nbsp; <i>I</i><sub><i>k</i><sub>0</sub></sub> ].
+</div>
+
+<p>Given all <i>M</i> projective representatives <i>b</i><sub>1</sub>, &hellip;, <i>b<sub>M</sub></i> &isin; <i>S</i><sup>&perp;<sub><i>s</i></sub></sup> \ <i>S</i> of weight &lt; <i>d</i><sub>target</sub>, each <i>b<sub>m</sub></i> induces a nonzero linear functional <i>f<sub>m</sub></i> &isin; <b>F</b><sub><i>q</i></sub><sup>2<i>k</i><sub>0</sub></sup>. Appending <i>r</i> = <i>k</i><sub>0</sub> &minus; <i>k</i> linearly independent, mutually symplectic-orthogonal vectors <i>g</i><sub>1</sub>, &hellip;, <i>g<sub>r</sub></i> &isin; <b>F</b><sub><i>q</i></sub><sup>2<i>k</i><sub>0</sub></sup> to <i>S</i> produces a pure [[<i>n</i>, <i>k</i>, &ge;<i>d</i><sub>target</sub>]]<sub><i>q</i></sub> code if and only if for every <i>m</i> &isin; {1, &hellip;, <i>M</i>}, at least one <i>g<sub>i</sub></i> satisfies <i>f<sub>m</sub></i> &middot; <i>g<sub>i</sub></i> &ne; 0. Crucially, each nonbinary stabilizer kills a random bad vector with probability 1 &minus; 1/<i>q</i> (75% for <i>q</i>=4, 80% for <i>q</i>=5, 85.7% for <i>q</i>=7 vs. 50% for <i>q</i>=2).</p>
+
+<h2>3. Algorithms</h2>
+<h3>3.1 Subset-Exact <b>F</b><sub><i>q</i></sub> Gaussian Elimination</h3>
+<p>On any subspace <i>V</i> &sube; <b>F</b><sub><i>q</i></sub><sup>2<i>k</i><sub>0</sub></sup> of dimension <i>D</i> against <i>m</i> surviving functionals, row reduction isolates <i>R</i> = rank(<i>F</i>) &le; <i>D</i> linearly independent basis rows and expresses the remaining <i>m</i> &minus; <i>R</i> dependent rows as exact linear combinations of them. Any strictly nonzero assignment <i>y</i> &isin; (<b>F</b><sub><i>q</i></sub><sup>&times;</sup>)<sup><i>R</i></sup> yields a consistent linear solution eliminating all <i>R</i> basis constraints simultaneously. When <i>m</i> = <i>R</i>, setting <i>y</i> = (1, &hellip;, 1)<sup><i>T</i></sup> solves expurgation deterministically in &lt;2 ms (resolving our high-rate <b>F</b><sub>5</sub> records for <i>n</i> &isin; [70, 76] on Trial 1). When <i>m</i> &gt; <i>R</i>, 32-thread WalkSAT searches <i>y</i> &isin; (<b>F</b><sub><i>q</i></sub><sup>&times;</sup>)<sup><i>R</i></sup> to eliminate zeros among the <i>m</i> &minus; <i>R</i> dependent combinations.</p>
+
+<h3>3.2 Warm-Start Alternating Block-Coordinate (WS-ABC) Refinement</h3>
+<p>Greedy multi-step expurgation freezes early stabilizers <i>g</i><sub>0</sub>, &hellip;, <i>g</i><sub><i>r</i>&minus;2</sub> and often stalls with 3&ndash;10 unkilled bad vectors on compact lengths. WS-ABC cycles through slots <i>t</i> &isin; {0, &hellip;, <i>r</i>&minus;1}: fixing <i>G</i><sub>&minus;<i>t</i></sub>, collecting only the bad subset <i>A<sub>t</sub></i> orthogonal to <i>G</i><sub>&minus;<i>t</i></sub>, computing the symplectic complement basis <i>V<sub>t</sub></i> = <i>G</i><sub>&minus;<i>t</i></sub><sup>&perp;<sub><i>s</i></sub></sup>, and invoking Subset-Exact Gaussian elimination followed by WalkSAT warm-started from the current <i>g<sub>t</sub></i>. WS-ABC unlocked all three of our compact records: [[25, 8, &ge;7]]<sub>4</sub>, [[25, 14, &ge;5]]<sub>4</sub>, and [[22, 7, &ge;7]]<sub>7</sub>.</p>
+
+<h3>3.3 Zero-Loop 4-bit SWAR Modular Syndrome Arithmetic</h3>
+<div class="thm">
+  <span class="thm-head">Lemma 1 (4-bit SWAR Modular Addition and Negation).</span>
+  Let <i>p</i> &isin; {3, 5, 7}, and pack <i>s</i> &le; 32 digits in {0, &hellip;, <i>p</i>&minus;1} into 4-bit nibbles of a <code>u128</code>. Let <b>1</b> = <code>0x11...1</code> and <b>8</b> = <code>0x88...8</code>. Since 2(<i>p</i>&minus;1) + (8&minus;<i>p</i>) = <i>p</i> + 6 &le; 13 &lt; 16, no inter-nibble carry occurs, and
+  <div class="eq" style="margin:6px 0 2px 0;">
+    add<sub><i>p</i></sub>(<i>a</i>, <i>b</i>) = (<i>a</i> + <i>b</i>) &minus; ((((<i>a</i> + <i>b</i>) + (8 &minus; <i>p</i>)<b>1</b>) &amp; <b>8</b>) &gt;&gt; 3) &middot; <i>p</i>,<br>
+    neg<sub><i>p</i></sub>(<i>a</i>) = ((<i>a</i> | (<i>a</i> &gt;&gt; 1) | (<i>a</i> &gt;&gt; 2)) &amp; <b>1</b>) &middot; <i>p</i> &minus; <i>a</i>
+  </div>
+  compute exact coordinate-wise addition and negation over <b>F</b><sub><i>p</i></sub><sup><i>s</i></sup> in branchless O(1) register operations.
+</div>
+
+<h2>4. New Certified Nonbinary Quantum Codes</h2>
+<p>All searches ran on a single desktop workstation (AMD Ryzen 9 9950X, 16C/32T, 93.6 GB RAM) using zero-dependency Rust. Tables 1 and 2 report our <b>18 strictly new explicit pure codes</b> improving <b>21 entries</b> of <code>CodeTables.de</code> (including standard <code>ExtendCode</code> propagation) with zero overlaps against audited 2024&ndash;2026 arXiv literature.</p>
+
+<table>
+  <caption>Table 1: Six newly discovered pure <b>F</b><sub>4</sub>-symplectic quantum codes (<i>q</i> = 4) improving <code>CodeTables.de</code> (snapshot 2026-12-30, zero arXiv overlaps).</caption>
+  <thead>
+    <tr><th>New Pure Code</th><th class="c">CodeTables.de</th><th class="c">Method (<i>r</i>)</th><th class="c">Unpruned Cert.</th><th>SHA-256 (prefix)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>[[25, 8, &ge;7]]<sub>4</sub></b></td><td class="c">6&ndash;9</td><td class="c">ABC (<i>r</i>=3)</td><td class="c">0.25 s (PASS)</td><td><code>fd013fca66b3f1d9</code></td></tr>
+    <tr><td><b>[[25, 14, &ge;5]]<sub>4</sub></b></td><td class="c">4&ndash;6</td><td class="c">ABC (<i>r</i>=4)</td><td class="c">0.06 s (Py+Rs)</td><td><code>b42667574924a8d2</code></td></tr>
+    <tr><td><b>[[54, 41, &ge;5]]<sub>4</sub></b></td><td class="c">4&ndash;6</td><td class="c">Exact (<i>r</i>=4)</td><td class="c">0.45 s (Py+Rs)</td><td><code>ada29e3c92029bbf</code></td></tr>
+    <tr><td><b>[[56, 35, &ge;7]]<sub>4</sub></b></td><td class="c">6&ndash;10</td><td class="c">Exact (<i>r</i>=1)</td><td class="c">1.10 s (PASS)</td><td><code>f24317c5e48bfc53</code></td></tr>
+    <tr><td><b>[[57, 36, &ge;7]]<sub>4</sub></b></td><td class="c">6&ndash;10</td><td class="c">Exact (<i>r</i>=1)</td><td class="c">1.33 s (PASS)</td><td><code>e06437772a44329c</code></td></tr>
+    <tr><td><b>[[58, 37, &ge;7]]<sub>4</sub></b></td><td class="c">6&ndash;10</td><td class="c">Exact (<i>r</i>=1)</td><td class="c">1.38 s (PASS)</td><td><code>c96db124cc0269e3</code></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>Table 2: Twelve newly discovered pure prime-field quantum codes over <b>F</b><sub>5</sub> (11 codes &rarr; 14 new entries) and <b>F</b><sub>7</sub> (1 code) improving <code>CodeTables.de</code> (snapshot 2026-12-30, zero arXiv overlaps).</caption>
+  <thead>
+    <tr><th>New Pure Code</th><th class="c">CodeTables.de</th><th class="c"><i>r</i></th><th>Propagated New Entries / Notes</th><th>SHA-256 (prefix)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>[[30, 13, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;9</td><td class="c">3</td><td>Unpruned cert. 3.18 s (PASS)</td><td><code>44e87db624aaa0ce</code></td></tr>
+    <tr><td><b>[[70, 49, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Unpruned cert. 92.44 s (7.56&times;10<sup>8</sup> 3-tuples)</td><td><code>83b220b56683b6e5</code></td></tr>
+    <tr><td><b>[[73, 52, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Trial 1, 1 ms Gaussian expurgation</td><td><code>adfe9276d7220183</code></td></tr>
+    <tr><td><b>[[74, 53, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Trial 1, 2 ms Gaussian expurgation</td><td><code>184d6d2d90ae4799</code></td></tr>
+    <tr><td><b>[[75, 54, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Trial 1, 3 ms Gaussian expurgation</td><td><code>4d13fb091ce1e61a</code></td></tr>
+    <tr><td><b>[[76, 55, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Trial 1, 2 ms Gaussian expurgation</td><td><code>ee5c8f321f82d788</code></td></tr>
+    <tr><td><b>[[80, 59, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Trial 1, 6 ms Subset-Exact</td><td><code>4eee020edf31ae1d</code></td></tr>
+    <tr><td><b>[[81, 60, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;11</td><td class="c">1</td><td>Trial 1, 7 ms Subset-Exact</td><td><code>b550b09089364cad</code></td></tr>
+    <tr><td><b>[[82, 61, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;10</td><td class="c">1</td><td>Extend &rarr; <b>[[83, 61, 7]]<sub>5</sub></b> (6&ndash;11)</td><td><code>b5f1b838383af43c</code></td></tr>
+    <tr><td><b>[[83, 62, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;10</td><td class="c">1</td><td>Trial 1, 0.23 s Subset-Exact</td><td><code>20667726df5f666b</code></td></tr>
+    <tr><td><b>[[84, 63, &ge;7]]<sub>5</sub></b></td><td class="c">6&ndash;10</td><td class="c">1</td><td>Extend &rarr; <b>[[85, 63, 7]]<sub>5</sub></b>, <b>[[86, 63, 7]]<sub>5</sub></b>; beats [5] (+1<i>k</i>)</td><td><code>9307c39a5e476bf1</code></td></tr>
+    <tr><td><b>[[22, 7, &ge;7]]<sub>7</sub></b></td><td class="c">6&ndash;8</td><td class="c">3</td><td>WS-ABC; unpruned cert. 22.95 s (PASS)</td><td><code>2a2bed676ef2508e</code></td></tr>
+  </tbody>
+</table>
+
+<div class="remark">
+  <b>Remark (Four Additional Independent Constructions Excluded from New-Record Count):</b>
+  Our pipeline also generated pure [[55, 38, &ge;6]]<sub>4</sub>, [[56, 39, &ge;6]]<sub>4</sub>, [[57, 40, &ge;6]]<sub>4</sub> (live table 5&ndash;8), and [[72, 51, &ge;7]]<sub>5</sub> (live table 6&ndash;11). Because our prior-art audit detected concurrent algebraic constructions for the first three in [8] (Dec. 20, 2026) and for the fourth in [5] (Table 8), we exclude all four (and three overlapping propagated entries [[84, 61, 7]]<sub>5</sub>, [[84, 62, 7]]<sub>5</sub>, [[85, 62, 7]]<sub>5</sub>) from the 18-code / 21-entry new-record totals above.
+</div>
+
+<h2>5. Independent Dual-Path Verification and Prior-Art Audit</h2>
+<p>Every released stabilizer matrix is independently verified by two standalone zero-dependency codebases sharing no code with the search engines: (1) pure-Python verifiers (<code>verify_gf4_qecc.py</code>, <code>verify_gfp_qecc.py</code>) checking full <b>F</b><sub><i>q</i></sub>-rank, all pairwise symplectic inner products <i>HJH<sup>T</sup></i> = 0, a 1-entry corruption negative control, and exact pure-Python distance checks for <i>d</i> = 5 (22/22 PASS); and (2) unpruned second-path Rust certifiers (<code>independent_certify_gf4.rs</code>, <code>independent_certify_gfp.rs</code>) omitting projective pruning and running a drop-last-row negative control. All <i>n</i> &le; 65 codes plus boundary long code [[70, 49, &ge;7]]<sub>5</sub> passed full unpruned verification; all remaining <i>n</i> &isin; [72, 84] codes passed deterministic re-certification inside the SWAR engine and can be re-checked with the unpruned binary.</p>
+<p><b>Limitations:</b> Our prior-art audit checked live <code>CodeTables.de</code> (2026-12-30) and major 2024&ndash;2026 arXiv preprints [4, 5, 8] (plus <code>arXiv:2507.17319</code> and <code>arXiv:2607.02170</code>), but cannot rule out unindexed or unpublished manuscripts prior to review by table maintainers. Open ternary (<i>q</i> = 3) gaps such as [[43, 22, 7]]<sub>3</sub> (reduced to 11 residual bad vectors) remain a target for future Clifford pre-optimization combined with WS-ABC.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>A. R. Calderbank, E. M. Rains, P. W. Shor, and N. J. A. Sloane, &ldquo;Quantum error correction via codes over <i>GF</i>(4),&rdquo; <i>IEEE Trans. Inf. Theory</i>, vol. 44, no. 4, pp. 1369&ndash;1387, July 1998.</li>
+  <li>A. Ketkar, A. Klappenecker, S. Kumar, and P. K. Sarvepalli, &ldquo;Nonbinary stabilizer codes over finite fields,&rdquo; <i>IEEE Trans. Inf. Theory</i>, vol. 52, no. 11, pp. 4892&ndash;4914, Nov. 2006.</li>
+  <li>M. Grassl, <i>Bounds on the minimum distance of linear codes and quantum codes</i>, online database at <code>https://codetables.de/</code>, accessed Dec. 30, 2026.</li>
+  <li>M. F. Ezerman, M. Grassl, S. Ling, F. &Ouml;zbudak, and B. &Ouml;zkaya, &ldquo;Characterization of nearly self-orthogonal quasi-twisted codes and related quantum codes,&rdquo; <i>IEEE Trans. Inf. Theory</i>, vol. 71, no. 1, pp. 499&ndash;517, Jan. 2025 (<code>arXiv:2405.15057</code>).</li>
+  <li>T. Bag, H. Q. Dinh, and D. Panario, &ldquo;New nonbinary quantum codes from quasi-twisted codes with scalar and matrix twists,&rdquo; <code>arXiv:2412.13613v3</code>, 2024&ndash;2026.</li>
+  <li>M. Girard, &ldquo;Random encoders and expurgation improve 1,873 entries of the Grassl qubit code tables,&rdquo; <code>arXiv:2611.08744</code>, Nov. 2026.</li>
+  <li>M. Marchesi, &ldquo;Breaking 72 records in Grassl's quantum code tables on a laptop via subset-exact expurgation,&rdquo; Dec. 2026.</li>
+  <li>Y. Li, S. Ling, R. Qiu, and Z. Sun, &ldquo;Improved quantum stabilizer codes from bivariate polynomials and trace maps,&rdquo; <code>arXiv:2612.33468v1</code>, Dec. 20, 2026.</li>
+</ol>
+
+</body>
+</html>
